@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NETRA Robot Monitoring System</title>
+    <link rel="stylesheet"href="style.css">
+</head>
+<body>
+    <header class="topbar"> 
+        <div class="brand">  
+        <div class="brand-logo">N</div>
+        <div> 
+            <h1> 
+                NETRA 
+            </h1> 
+        <P> ROBOT MISSION CONTROL </P> </div>
+        </div>
+
+        <nav>
+              <a href="#dashboard">Dashboard</a>
+              <a href="#fleet">Fleet</a>
+              <a href="#Telemetry">#Telemetry</a>
+              <a href="#alerts">Alerts</a>
+              
+        </nav>
+        <div class="header-right">
+            <span class="online-dot"></span>
+            <span>SYSTEM ONLINE</span>
+            <strong id="clock">--:--:--</strong>
+            
+        </div>
+        <button id="dispatch-open" type="button">+Dispatch Mission</button>
+        </header>
+        <main id="dashboard">
+    </main>
+
+    <script>
+        function updateClock() {
+            const now = new Date();
+
+            document.getElementById("clock").textContent =
+                now.toLocaleTimeString("en-IN", {
+                    hour: "2-digit",
+                    minute: "2-digit",
+                    second: "2-digit",
+                    hour12: true
+                });
+        }
+
+        updateClock();
+        setInterval(updateClock, 1000);
+
+        document.getElementById("dispatch-open")
+            .addEventListener("click", function() {
+                alert("Mission Dispatch Started!");
+            });
+    </script>
+
+    <main class="page">
+        <section class="kpi-grid">
+            <article class="kpi-card">
+                <span>ROVERS ONLINE</span>
+                <h2 id="online-count">6 / 6</h2>
+                <p>Active Rover Units</p>
+            </article>
+
+             <article class="kpi-card">
+                <span>AVERAGE BATTERY</span>
+                <h2 id="average-battery">76%</h2>
+                <p>Fleet battery level</p>
+            </article>
+
+             <article class="kpi-card">
+                <span>OPEN ALERTS</span>
+                <h2 id="alert-count">0</h2>
+                <p>Requires attention</p>
+            </article>
+
+             <article class="kpi-card">
+                <span>DISTANCE TODAY</span>
+                <h2 id="distance">13.6KM / 6</h2>
+                <p>Total Simulated Distance</p>
+            </article>
+
+        </section>
+    </main>
+</body>
+</html>
